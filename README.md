@@ -1,1 +1,3 @@
-# homyak-povelitel
+# Хомяк Повелитель
+
+Сайт-портфолио и магазин мастерской на HTML, CSS и JavaScript.
