@@ -621,14 +621,15 @@ function runHackScreen() {
   screen.classList.remove("hidden", "alarm-active");
   winAlert.classList.add("hidden");
   term.innerHTML = "";
-  ensureAudio();
-  startHackBeat();
-  if (window.location.protocol !== "file:") {
+  const isOfflineFile = window.location.protocol === "file:";
+  if (!isOfflineFile) {
     frame.classList.remove("hidden");
     const ytOrigin = window.location.origin.startsWith("http") ? `&origin=${encodeURIComponent(window.location.origin)}` : "";
     frame.src = `https://www.youtube-nocookie.com/embed/EDYUzH5dbCw?autoplay=1&rel=0&playsinline=1${ytOrigin}`;
   } else {
     frame.classList.add("hidden");
+    ensureAudio();
+    startHackBeat();
   }
 
   const addLine = (text, isError = false) => {
@@ -636,19 +637,27 @@ function runHackScreen() {
     if (isError) div.className = "hack-line-err";
     div.textContent = text;
     term.appendChild(div);
+    screen.scrollTop = screen.scrollHeight;
   };
 
   unlockAchievement("hack_survive");
   addLine("root@homyak:~# sudo bypass-security --force");
-  hackTimers.push(setTimeout(() => addLine("[OK] Подключение к серверу мастерской..."), 500));
-  hackTimers.push(setTimeout(() => addLine("[OK] Перебор паролей: [██████████] 100%"), 1300));
-  hackTimers.push(setTimeout(() => addLine("[ERROR 403] ВНИМАНИЕ: ОБНАРУЖЕНО ВТОРЖЕНИЕ В СЕКРЕТНЫЙ АРХИВ!", true), 2300));
-  hackTimers.push(setTimeout(() => addLine("[FATAL 0xDEAD] ПОПЫТКА КРАЖИ СЕМЕЧЕК! ЗАПУСК ПРОТОКОЛА ЗАЧИСТКИ...", true), 3400));
+  hackTimers.push(setTimeout(() => addLine("[OK] Инициализация обхода фаервола мастерской..."), 700));
+  hackTimers.push(setTimeout(() => addLine("[OK] Подбор SSH-ключа: RSA-4096 [SHA256:h0my4k_p0v3l1t3l]"), 1600));
+  hackTimers.push(setTimeout(() => addLine("[OK] Перебор паролей: [███░░░░░░░] 31% (попытка: qwerty123)"), 2700));
+  hackTimers.push(setTimeout(() => addLine("[OK] Перебор паролей: [███████░░░] 74% (попытка: semechki2026)"), 4000));
+  hackTimers.push(setTimeout(() => addLine("[OK] Перебор паролей: [██████████] 100% — ДОСТУП ПОЛУЧЕН"), 5400));
+  hackTimers.push(setTimeout(() => addLine("[INFO] Дамп секретной папки /var/lib/homyak/archive_2026..."), 6800));
+  hackTimers.push(setTimeout(() => addLine("[WARN] Обнаружена скрытая камера в клетке хомяка (CAM_01)..."), 8200));
+  hackTimers.push(setTimeout(() => addLine("[WARN] Система безопасности заметила подозрительную активность!"), 9600));
+  hackTimers.push(setTimeout(() => addLine("[ERROR 403] ВНИМАНИЕ: ОБНАРУЖЕНО ВТОРЖЕНИЕ В СЕКРЕТНЫЙ АРХИВ!", true), 11100));
+  hackTimers.push(setTimeout(() => addLine("[ALERT] Блокировка портов... Снятие отпечатков клавиатуры...", true), 12700));
+  hackTimers.push(setTimeout(() => addLine("[FATAL 0xDEAD] ПОПЫТКА КРАЖИ СЕМЕЧЕК! ЗАПУСК ПРОТОКОЛА ЗАЧИСТКИ...", true), 14300));
   hackTimers.push(setTimeout(() => {
     screen.classList.add("alarm-active");
     winAlert.classList.remove("hidden");
-    startFireAlarm();
-  }, 4500));
+    if (isOfflineFile) startFireAlarm();
+  }, 16000));
 }
 
 let miniGameActive = false;
