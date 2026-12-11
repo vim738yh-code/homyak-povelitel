@@ -625,7 +625,8 @@ function runHackScreen() {
   startHackBeat();
   if (window.location.protocol !== "file:") {
     frame.classList.remove("hidden");
-    frame.src = "https://www.youtube.com/embed/_DWBMxFjebc?autoplay=1";
+    const ytOrigin = window.location.origin.startsWith("http") ? `&origin=${encodeURIComponent(window.location.origin)}` : "";
+    frame.src = `https://www.youtube-nocookie.com/embed/EDYUzH5dbCw?autoplay=1&rel=0&playsinline=1${ytOrigin}`;
   } else {
     frame.classList.add("hidden");
   }
